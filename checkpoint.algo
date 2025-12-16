@@ -1,12 +1,35 @@
 ALGORITHM calc_char
 VAR
-    var s:STRING;
+    s:STRING;
+    l:INTEGER;
+    spaces:INTEGER:=0;
+    nbr_char:INTEGER:=0;
+    nbr_vowels:INTEGER:=0;
 
 BEGIN
+    //------------reading the sentence
     REPEAT
         write("Enter your sentence:")
-    Read(s)
-    UNTIL (CHAR(length(s)~="."))
-
-        
+        Read(s)
+    UNTIL (s[length(s)-1]=="." and s[0]<>" ")
+    write("your sentence is ",s)
+    //------------counting the number of characters without the space (" ")
+    l:=length(s);
+    FOR i FROM 0 TO l-1 STEP 1 DO
+        IF (s[i]=" ") THEN
+            spaces:= spaces+1;
+        END_IF
+    END_FOR
+    nbr_char:=l-spaces;
+    write("your sentence has ",nbr_char-1," characters")
+    //-------------counting the number of words
+    write("and ",spaces+1," words")
+    //-------------counting the number of vowels
+    FOR i FROM 0 TO l-1 STEP 1 DO
+        if  
+        IF ((s[i] in {"a","e","i","o","u","y","A","E","I","O","U","Y"})) THEN
+            nbr_vowels:=nbr_vowels+1;
+        END_IF
+    END_FOR
+    write("and ",nbr_vowels," vowels")
 END
