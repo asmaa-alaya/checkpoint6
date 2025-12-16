@@ -1,0 +1,12 @@
+ALGORITHM calc_char
+VAR
+    var s:STRING;
+
+BEGIN
+    REPEAT
+        write("Enter your sentence:")
+    Read(s)
+    UNTIL (CHAR(length(s)~="."))
+
+        
+END
